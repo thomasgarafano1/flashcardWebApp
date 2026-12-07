@@ -19,7 +19,7 @@ You should have received a copy of the GNU Affero General Public License along w
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flashcard Web App: Index</title>
+    <title>Flashcard Web App: Signup</title>
     <link rel="stylesheet" href="css/style.css">
   </head>
 
@@ -32,7 +32,18 @@ You should have received a copy of the GNU Affero General Public License along w
 
     <main>
       <div>
+        <form id="signupForm" method="POST" action ="https://createaccount-if46qthg7q-uc.a.run.app">
+          <label for="email">Email</label>
+          <input id="email" type="text" name="email" required>
 
+          <label for="username">Username</label>
+          <input id="username" type="text" name="username" required>
+
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" required>
+
+          <input type="submit" value="Sign Up">
+        </form>
       </div>
     </main>
 
@@ -49,4 +60,4 @@ You should have received a copy of the GNU Affero General Public License along w
       <a href="copyright.html">More Information</a>
     </footer>
   </body>
-</html>
+</html> 
