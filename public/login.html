@@ -32,7 +32,7 @@ You should have received a copy of the GNU Affero General Public License along w
 
     <main>
       <div>
-        <form id="loginForm" method="POST" action ="https://createaccount-if46qthg7q-uc.a.run.app">
+        <form id="loginForm">
           <label for="username">Username</label>
           <input id="username" type="text" name="username" required>
 
@@ -40,6 +40,8 @@ You should have received a copy of the GNU Affero General Public License along w
           <input id="password" type="password" name="password" required>
 
           <input type="submit" value="Sign Up">
+
+          <p id="errorMessage" role="alert"></p>
         </form>
       </div>
     </main>
@@ -54,8 +56,8 @@ You should have received a copy of the GNU Affero General Public License along w
 
       You should have received a copy of the GNU Affero General Public License along with Flashcard Web App. If not, see <https://www.gnu.org/licenses/>.
       </p>
-      <a href="copyright.html">More Information</a>
+      <a href="/copyright.html">More Information</a>
     </footer>
-    <script src="js/login.js"></script>
+    <script type="module" src="js/login.js"></script>
   </body>
 </html>

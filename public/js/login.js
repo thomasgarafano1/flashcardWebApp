@@ -13,9 +13,9 @@ You should have received a copy of the GNU Affero General Public License along w
 */
 
 // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore, doc, getDoc } from "firebase/firestore";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -35,31 +35,50 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-form = document.getElementById
 
 
-async function signIn(username, password) {
 
-  const docRef = doc(db, "users", username);
-  const docSnap = await getDoc(docRef);
+const form = document.getElementById("loginForm");
+const errorEl = document.getElementById("errorMessage");
 
-  if (docSnap.exists()) {
-    console.log("Document data:", docSnap.data());
-    const email = docSnap.data().email;
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-  } else {
-    console.log("No such document!");
-  }
+  errorEl.textContent="";
 
-  signInWithEmailAndPassword(auth, email, password)
-    .then((userCredential) => {
-      // Signed in 
-      const user = userCredential.user;
-      // ...
-    })
-    .catch((error) => {
-      const errorCode = error.code;
-      const errorMessage = error.message;
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    
+    const docRef = doc(db, "users", username);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      console.log("Document data:", docSnap.data());
+      const email = docSnap.data().email;
+      console.log(email);
+
+    } else {
+      console.log("No such document!");
+    }
+
+    const userCredential = await signInWithEmailAndPassword(auth, docSnap.data().email, password)
+    errorEl.textContent = `Signed in as ${userCredential.user.email}`;
+    window.location.href = "/home.html"
+    onAuthStateChanged(auth, (user) => {
+      if (user && window.location.pathname === "/login.html") {
+
+        const uid = user.uid;
+        window.userName = uid;
+        window.location.href = "/home.html"
+      } else {
+        // User is signed out
+        // ...
+      }
     });
-}
 
+  } catch (err) {
+    errorEl.textContent = err.message;
+  }
+});

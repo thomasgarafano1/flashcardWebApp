@@ -18,7 +18,6 @@ import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
-import { signInWithEmailAndPassword } from "firebase/auth";
 
 initializeApp();
 const auth = getAuth();
@@ -30,7 +29,7 @@ const app = express();
 
 
 import bodyParser from "body-parser";
-import { signInWithEmailAndPassword } from "firebase/auth";
+
 
 
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -38,15 +37,15 @@ app.use(bodyParser.urlencoded({ extended: true }));
 export const createAccount = onRequest({ cors: true}, async (req, res) => {
 
   try {
-    const userRecord = await auth.createUser({email: req.body.email, password: "12" + req.body.password, displayName: req.body.username})
+    const userRecord = await auth.createUser({email: req.body.email, password: req.body.password, displayName: req.body.username})
     await db.collection("users").doc(req.body.username).set({email: req.body.email, uid: userRecord.uid});
 
-    res.redirect('https://flashcardwebapp-ae532.web.app/signup-success.html');
+    res.redirect('/signup-success.html');
   } catch(error) {
       const errorCode = error.code;
       const errorMessage = error.message;
       console.log(errorCode + ": " + errorMessage);
-      return res.redirect('https://flashcardwebapp-ae532.web.app/signup-fail.html');
+      return res.redirect('/signup-fail.html');
     }
 });
 
